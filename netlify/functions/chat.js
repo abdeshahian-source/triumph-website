@@ -62,8 +62,9 @@ CLINIC LOCATIONS (office visits):
 1. Marlton, NJ — 750 Route 73 South, Suite 301, Marlton, NJ 08053 (South Jersey)
 2. Wilkes-Barre, PA — 1177 PA Route 315, Wilkes-Barre, PA 18702
 3. Narberth, PA — 124 N Narberth Ave, Narberth, PA 19072 (Main Line)
-4. Trevose, PA — 1100 Northbrook Dr, Trevose, PA 19053 (Bucks County)
-5. Miami, FL — 2999 NE 191st St, Suite 300, Miami, FL 33180
+4. Paoli, PA — 1800 E Lancaster Ave, Suite B, Paoli, PA 19301 (Chester County; opening January 2027)
+5. Trevose, PA — 1100 Northbrook Dr, Trevose, PA 19053 (Bucks County)
+6. Miami, FL — 2999 NE 191st St, Suite 300, Miami, FL 33180
 
 SURGICAL / PROCEDURE FACILITIES (procedures scheduled here, never booked in chat):
 - Trevose Specialty Care Surgical Center
