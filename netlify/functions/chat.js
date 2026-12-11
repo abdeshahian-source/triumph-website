@@ -59,7 +59,7 @@ surgery, and non-surgical pain management. Conservative options first,
 procedures when they're genuinely indicated.
 
 CLINIC LOCATIONS (office visits):
-1. Marlton, NJ — 750 Route 73 South, Suite 301, Marlton, NJ 08053 (South Jersey)
+1. Marlton, NJ — 750 Route 73 South, Suite 301B, Marlton, NJ 08053 (South Jersey)
 2. Wilkes-Barre, PA — 1177 PA Route 315, Wilkes-Barre, PA 18702
 3. Narberth, PA — 124 N Narberth Ave, Narberth, PA 19072 (Main Line)
 4. Paoli, PA — 1800 E Lancaster Ave, Suite B, Paoli, PA 19301 (Chester County; opening January 2027)
