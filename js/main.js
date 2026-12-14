@@ -14,7 +14,7 @@
     // Close on link click (mobile)
     nav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
-        if (window.innerWidth <= 960) {
+        if (window.innerWidth <= 1320) {
           nav.classList.remove('is-open');
           toggle.setAttribute('aria-expanded', 'false');
           document.body.style.overflow = '';
@@ -31,6 +31,18 @@
       }
     });
   }
+
+  // Mobile: tapping a menu section opens it instead of leaving the page
+  document.querySelectorAll('.main-nav .has-dropdown > .main-nav__link').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth > 1320) return;
+      var li = a.parentElement;
+      if (!li.classList.contains('is-expanded')) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        li.classList.add('is-expanded');
+      }
+    }, true);
+  });
 
   // Set current year in footer
   const yearEl = document.querySelector('[data-current-year]');

@@ -48,13 +48,165 @@
       </button>
       <nav class="main-nav" id="primary-nav" data-nav aria-label="Primary">
         <ul class="main-nav__list">
-          <li><a class="main-nav__link" href="../index.html">Home</a></li>
-          <li><a class="main-nav__link" href="../about/index.html">About</a></li>
-          <li><a class="main-nav__link" href="../services/index.html" aria-current="page">Services</a></li>
-          <li><a class="main-nav__link" href="../patients/index.html">Patients</a></li>
-          <li><a class="main-nav__link" href="../contact/index.html">Contact</a></li>
-          <li><a class="main-nav__link main-nav__link--staff" href="/staff/">Staff</a></li>
-          <li><a class="btn btn-primary" href="../contact/schedule.html">Schedule</a></li>
+          <li class="main-nav__item"><a class="main-nav__link" href="/index.html">Home</a></li>
+          <li class="main-nav__item has-dropdown has-mega">
+            <a class="main-nav__link" href="/services/index.html" aria-haspopup="true">Conditions</a>
+            <ul class="main-nav__dropdown main-nav__mega">
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Head &amp; Neck</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/conditions/headaches-migraines.html">Headaches &amp; Migraines</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/neck-pain.html">Neck Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/neck-arthritis.html">Neck Arthritis</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/cervical-radiculopathy.html">Cervical Radiculopathy</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/whiplash.html">Whiplash</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/occipital-neuralgia.html">Occipital Neuralgia</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/trigeminal-neuralgia.html">Trigeminal Neuralgia</a></li>
+                </ul>
+              </li>
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Back &amp; Spine</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/conditions/herniated-disc.html">Herniated &amp; Bulging Discs</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/sciatica.html">Sciatica</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/spinal-stenosis.html">Spinal Stenosis</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/degenerative-disc-disease.html">Degenerative Disc Disease</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/facet-disease.html">Facet Arthritis</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/spondylolisthesis.html">Spondylolisthesis</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/si-joint.html">SI Joint Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/vertebral-compression-fracture.html">Compression Fracture</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/failed-back-surgery.html">Failed Back Surgery</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/acute-back-injury.html">Acute Back Injury</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/tailbone-pain.html">Tailbone Pain</a></li>
+                </ul>
+              </li>
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Shoulder, Arm &amp; Joints</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/conditions/shoulder-arm-pain.html">Shoulder or Arm Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/shoulder-arthritis.html">Shoulder Arthritis</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/carpal-tunnel.html">Carpal Tunnel</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/bursitis.html">Bursitis</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/hip-pain.html">Hip Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/knee-pain.html">Knee Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/joint-degeneration.html">Degenerative Joint Disease</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/plantar-fasciitis.html">Plantar Fasciitis</a></li>
+                </ul>
+              </li>
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Nerves &amp; General Pain</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/conditions/peripheral-neuropathy.html">Peripheral Neuropathy</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/diabetic-neuropathy.html">Diabetic Neuropathy</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/crps.html">CRPS</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/nerve-entrapment.html">Nerve Entrapment</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/postherpetic-neuralgia.html">Postherpetic Neuralgia</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/postsurgical-nerve-pain.html">Postsurgical Nerve Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/phantom-pain.html">Phantom Limb Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/fibromyalgia.html">Fibromyalgia</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/pelvic-pain.html">Chronic Pelvic Pain</a></li>
+                <li><a class="main-nav__sublink" href="/services/conditions/cancer-pain.html">Cancer-Related Pain</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="main-nav__item has-dropdown has-mega">
+            <a class="main-nav__link" href="/services/index.html" aria-haspopup="true">Services</a>
+            <ul class="main-nav__dropdown main-nav__mega">
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Specialties</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/index.html">All Services</a></li>
+                <li><a class="main-nav__sublink" href="/services/spine-care.html">Spine Care</a></li>
+                <li><a class="main-nav__sublink" href="/services/joint-care.html">Joint Care</a></li>
+                <li><a class="main-nav__sublink" href="/services/pain-management.html">Pain Management</a></li>
+                <li><a class="main-nav__sublink" href="/services/sports-injury.html">Sports &amp; Athletes</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/workers-comp.html">Workers' Comp &amp; Motor Vehicle</a></li>
+                </ul>
+              </li>
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Interventional Procedures</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/procedures/epidural-steroid-injection.html">Epidural Steroid Injection</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/facet-joint-injection.html">Facet Joint Injection</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/medial-branch-block.html">Medial Branch Block</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/radiofrequency-ablation.html">Radiofrequency Ablation</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/si-joint-injection.html">SI Joint Injection</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/selective-nerve-root-block.html">Selective Nerve Root Block</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/sympathetic-block.html">Sympathetic Nerve Block</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/joint-injection.html">Joint Injection</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/trigger-point-injection.html">Trigger Point Injection</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/botox-headache.html">Botox for Migraine</a></li>
+                </ul>
+              </li>
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Advanced &amp; Minimally Invasive</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/procedures/spinal-cord-stimulator.html">Spinal Cord Stimulator</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/peripheral-nerve-stimulator.html">Peripheral Nerve Stimulator</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/intracept.html">Intracept</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/kyphoplasty.html">Kyphoplasty</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/mild-procedure.html">MILD Procedure</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/vertiflex.html">Vertiflex</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/si-joint-fusion.html">SI Joint Fusion</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/endoscopic-discectomy.html">Endoscopic Discectomy</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/intrathecal-pump.html">Intrathecal Pump</a></li>
+                </ul>
+              </li>
+              <li class="main-nav__group">
+                <span class="main-nav__group-title">Regenerative &amp; Supportive Care</span>
+                <ul>
+                <li><a class="main-nav__sublink" href="/services/procedures/prp.html">PRP</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/bmac.html">Bone Marrow Concentrate (BMAC)</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/prolotherapy.html">Prolotherapy</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/viscosupplementation.html">Viscosupplementation</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/emg-ncs.html">EMG / Nerve Conduction</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/diagnostic-ultrasound.html">Diagnostic Ultrasound</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/physical-therapy.html">Physical Therapy</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/medication-management.html">Medication Management</a></li>
+                <li><a class="main-nav__sublink" href="/services/procedures/bracing.html">Bracing &amp; Orthotics</a></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+          <li class="main-nav__item has-dropdown">
+            <a class="main-nav__link" href="/about/index.html" aria-haspopup="true">About Us</a>
+            <ul class="main-nav__dropdown">
+                <li><a class="main-nav__sublink" href="/about/index.html">Who We Are</a></li>
+                <li><a class="main-nav__sublink" href="/about/doctors.html">Our Physicians</a></li>
+                <li><a class="main-nav__sublink" href="/about/dr-uplekh-purewal.html">Dr. Uplekh Purewal</a></li>
+                <li><a class="main-nav__sublink" href="/about/dr-navin-ramani.html">Dr. Navin Ramani</a></li>
+                <li><a class="main-nav__sublink" href="/about/approach.html">Our Approach</a></li>
+                <li><a class="main-nav__sublink" href="/technology/index.html">Technology</a></li>
+                <li><a class="main-nav__sublink" href="/outcomes/index.html">Outcomes</a></li>
+                <li><a class="main-nav__sublink" href="/about/tour.html">Office Tour</a></li>
+            </ul>
+          </li>
+          <li class="main-nav__item has-dropdown">
+            <a class="main-nav__link" href="/locations/index.html" aria-haspopup="true">Locations</a>
+            <ul class="main-nav__dropdown">
+                <li><a class="main-nav__sublink" href="/locations/index.html">All Locations</a></li>
+                <li><a class="main-nav__sublink" href="/locations/index.html#marlton">Marlton, NJ</a></li>
+                <li><a class="main-nav__sublink" href="/locations/index.html#narberth">Narberth, PA</a></li>
+                <li><a class="main-nav__sublink" href="/locations/index.html#paoli">Paoli, PA</a></li>
+                <li><a class="main-nav__sublink" href="/locations/index.html#trevose">Trevose, PA</a></li>
+                <li><a class="main-nav__sublink" href="/locations/index.html#wilkes-barre">Wilkes-Barre, PA</a></li>
+                <li><a class="main-nav__sublink" href="/locations/index.html#miami">Miami, FL</a></li>
+            </ul>
+          </li>
+          <li class="main-nav__item has-dropdown">
+            <a class="main-nav__link" href="/patients/index.html" aria-haspopup="true">Patient Resources</a>
+            <ul class="main-nav__dropdown">
+                <li><a class="main-nav__sublink" href="/patient-portal/index.html">New Patient Packet</a></li>
+                <li><a class="main-nav__sublink" href="/patients/what-to-expect.html">What to Expect</a></li>
+                <li><a class="main-nav__sublink" href="/patients/insurance.html">Insurance &amp; Payment</a></li>
+                <li><a class="main-nav__sublink" href="/legal/hipaa.html">Notice of Privacy Practices</a></li>
+                <li><a class="main-nav__sublink" href="/contact/schedule.html">Book a Consult</a></li>
+            </ul>
+          </li>
+          <li class="main-nav__item"><a class="main-nav__link" href="/contact/index.html">Contact Us</a></li>
+          <li class="main-nav__item"><a class="main-nav__link main-nav__link--staff" href="/staff/">Staff Login</a></li>
+          <li class="main-nav__item"><a class="btn btn-primary" href="/contact/schedule.html">Book Consult</a></li>
         </ul>
       </nav>
     </div>

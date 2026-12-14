@@ -1013,3 +1013,123 @@ section { position: relative; }
   opacity: 0.6;
 }
 .main-nav__link--staff:hover { opacity: 1; }
+
+/* ===== Primary nav: dropdowns + mega menus (Dec 2026) ===== */
+.site-header__inner { position: relative; }
+.main-nav__list { gap: 22px; }
+.main-nav__item { position: relative; }
+.main-nav__link { white-space: nowrap; }
+.has-dropdown > .main-nav__link { padding-right: 14px; }
+.has-dropdown::before {
+  content: ""; position: absolute; right: 1px; top: 50%;
+  width: 5px; height: 5px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-75%) rotate(45deg); opacity: .55; pointer-events: none;
+}
+.main-nav__dropdown {
+  list-style: none; margin: 0; padding: 10px 0;
+  position: absolute; top: calc(100% + 14px); left: -18px; min-width: 230px;
+  background: #fff;
+  border: 1px solid rgba(13,35,64,.10); border-top: 2px solid var(--gold, #b58540);
+  box-shadow: 0 14px 32px rgba(13,35,64,.14);
+  opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+  z-index: 200;
+}
+.main-nav__dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.has-dropdown:hover > .main-nav__dropdown,
+.has-dropdown:focus-within > .main-nav__dropdown { opacity: 1; visibility: visible; transform: none; }
+.main-nav__dropdown ul { list-style: none; margin: 0; padding: 0; }
+.main-nav__sublink {
+  display: block; padding: 8px 20px;
+  font-size: 13.5px; font-weight: 500; letter-spacing: .2px; text-transform: none;
+  color: var(--navy, #0d2340); white-space: nowrap;
+}
+.main-nav__sublink:hover, .main-nav__sublink:focus { background: rgba(181,133,64,.10); color: var(--navy, #0d2340); }
+/* Mega menus span the header width */
+.main-nav__item.has-mega { position: static; }
+.main-nav__mega {
+  left: 0; right: 0; min-width: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px;
+  padding: 22px 16px;
+}
+.main-nav__group-title {
+  display: block; padding: 0 20px 8px;
+  font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; letter-spacing: .6px;
+  color: var(--gold, #b58540); text-transform: uppercase;
+}
+.main-nav__mega .main-nav__sublink { padding: 5px 20px; white-space: normal; }
+.main-nav__link--staff { opacity: .6; }
+.main-nav__link--staff:hover { opacity: 1; }
+
+/* Practice name in the header, 2x */
+.site-header .brand-text__main { font-size: 44px !important; line-height: 1; }
+.site-header .brand-text__sub { font-size: 18px !important; letter-spacing: 7px; margin-top: 6px; }
+
+/* Collapse to the mobile menu earlier: the full bar needs ~1200px */
+@media (max-width: 1200px) {
+  .nav-toggle { display: block; }
+  .main-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--bg, #fbf7ee); border-bottom: 1px solid rgba(13,35,64,.10);
+    padding: 20px 28px; box-shadow: 0 14px 32px rgba(13,35,64,.14);
+    max-height: calc(100vh - 90px); overflow-y: auto;
+  }
+  .main-nav.is-open { display: block; }
+  .main-nav__list { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .has-dropdown::before { display: none; }
+  .main-nav__dropdown, .main-nav__mega {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    display: block; box-shadow: none; border: 0; border-left: 2px solid var(--gold, #b58540);
+    background: transparent; min-width: 0; margin-top: 8px; padding: 2px 0;
+  }
+  .main-nav__dropdown::before { display: none; }
+  .main-nav__group-title { padding: 10px 14px 4px; font-size: 12px; }
+  .main-nav__sublink, .main-nav__mega .main-nav__sublink { padding: 5px 14px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .site-header .brand-text__main { font-size: 32px !important; }
+  .site-header .brand-text__sub { font-size: 13px !important; letter-spacing: 5px; }
+}
+/* nav fixes: caret on the link itself, spacing, no wrapping */
+.site-header__inner { gap: 36px; }
+.has-dropdown::before { display: none; }
+.has-dropdown > .main-nav__link {
+  padding-right: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%230d2340' stroke-opacity='.55' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right center;
+}
+.main-nav__list { gap: 18px; }
+.main-nav .btn { white-space: nowrap; }
+@media (max-width: 1320px) {
+  .nav-toggle { display: block; }
+  .main-nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--bg, #fbf7ee); border-bottom: 1px solid rgba(13,35,64,.10);
+    padding: 20px 28px; box-shadow: 0 14px 32px rgba(13,35,64,.14);
+    max-height: calc(100vh - 90px); overflow-y: auto;
+  }
+  .main-nav.is-open { display: block; }
+  .main-nav__list { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .has-dropdown > .main-nav__link { background: none; padding-right: 0; }
+  .main-nav__dropdown, .main-nav__mega {
+    position: static; opacity: 1; visibility: visible; transform: none;
+    display: block; box-shadow: none; border: 0; border-left: 2px solid var(--gold, #b58540);
+    background: transparent; min-width: 0; margin-top: 8px; padding: 2px 0;
+  }
+  .main-nav__dropdown::before { display: none; }
+  .main-nav__group-title { padding: 10px 14px 4px; font-size: 12px; }
+  .main-nav__sublink, .main-nav__mega .main-nav__sublink { padding: 5px 14px; font-size: 14px; }
+}
+/* inner pages: uppercase labels run wider, tighten so Book Consult fits */
+.main-nav__list { gap: 16px; }
+.main-nav__link { letter-spacing: .4px; }
+/* mobile: sections open on tap */
+@media (max-width: 1320px) {
+  .main-nav .has-dropdown > .main-nav__dropdown { display: none; }
+  .main-nav .has-dropdown.is-expanded > .main-nav__dropdown { display: block; }
+  .main-nav .has-dropdown > .main-nav__link::after {
+    content: "+"; position: static; display: inline; background: none; transform: none;
+    margin-left: 8px; color: var(--gold, #b58540); font-weight: 600;
+  }
+  .main-nav .has-dropdown.is-expanded > .main-nav__link::after { content: "\2212"; }
+}
