@@ -916,6 +916,16 @@
     ];
     if (d.paymentType === 'selfpay') consents.push(['Good Faith Estimate acknowledged', d.gfeAck ? 'Yes' : 'No']);
     if (d.reasonType === 'auto' || d.reasonType === 'work') consents.push(['Third-party billing authorized', d.thirdPartyAck ? 'Yes' : 'No']);
+    if (d.paymentType === 'insurance') consents.push(['Assignment of benefits', d.aobConsent ? 'Yes' : 'No']);
+    consents.push(['Cancellation & payment policy', d.apptPolicyAck ? 'Yes' : 'No']);
+    if (d.cardOnFile) consents.push(['Card on file', d.cardOnFile]);
+    if (d.designee1Name) consents.push(['May speak with', d.designee1Name + (d.designee1Rel ? ' (' + d.designee1Rel + ')' : '')]);
+    if (d.designee2Name) consents.push(['May speak with', d.designee2Name + (d.designee2Rel ? ' (' + d.designee2Rel + ')' : '')]);
+    consents.push(['Telehealth consent', d.telehealthConsent ? 'Yes' : 'No (optional)']);
+    if (d.recordsRequest === 'yes') {
+      consents.push(['Records authorization', d.recAuthAck ? 'Yes' : 'Not signed']);
+      if (d.recProviderName) consents.push(['Records provider', d.recProviderName]);
+    }
     consents.push(['Signature', hasSignature() ? '✓ Captured' : '(missing)']);
     consents.push(['Signed name', d.signName || '—']);
     consents.push(['Date signed', d.signDate || '—']);
@@ -1194,6 +1204,9 @@
     kv('Makes it worse', d.painWorse);
     kv('Makes it better', d.painBetter);
     kv('Prior treatments', asList(d.priorTx));
+    kv('Imaging completed', asList(d.imagingDone));
+    kv('Imaging date', d.imagingDate);
+    kv('Imaging facility', d.imagingFacility);
     spacer();
 
     sectionHeader('Medications & Allergies');
@@ -1207,6 +1220,12 @@
     kv('Past surgeries', d.surgicalHistory);
     spacer();
 
+    if (Array.isArray(d.ros) && d.ros.length) {
+      sectionHeader('Review of Systems');
+      kv('Positive findings', asList(d.ros));
+      spacer();
+    }
+
     sectionHeader('Social & Family History');
     kv('Tobacco', d.tobacco);
     kv('Alcohol', d.alcohol);
@@ -1216,6 +1235,25 @@
     kv('Family history', asList(d.famhx));
     spacer();
 
+    // ===== SECTION: Accident & claim (auto / work injury) =====
+    if (d.reasonType === 'auto' || d.reasonType === 'work') {
+      sectionHeader('Accident & Claim Information');
+      kv('Date of injury', d.accidentDate);
+      kv('Where it happened', d.accidentLocation);
+      kv('Patient was the', d.accidentRole);
+      kv('Carrier', d.claimCarrier);
+      kv('Claim number', d.claimNumber);
+      kv('Policy number', d.claimPolicyNumber);
+      kv('Adjuster', d.adjusterName);
+      kv('Adjuster phone', d.adjusterPhone);
+      kv('Case manager', d.caseManager);
+      kv('Case manager phone', d.caseManagerPhone);
+      kv('Attorney', d.attorneyName);
+      kv('Firm', d.attorneyFirm);
+      kv('Attorney phone', d.attorneyPhone);
+      spacer();
+    }
+
     // ===== SECTION: Consents =====
     sectionHeader('Consents & Attestations');
     kv('HIPAA Notice acknowledged', d.hipaaAck ? '✓ Yes' : '✗ No');
@@ -1224,6 +1262,31 @@
     kv('Communications consent', d.commsConsent ? '✓ Yes' : '✗ No');
     if (d.paymentType === 'selfpay') kv('Good Faith Estimate', d.gfeAck ? '✓ Yes' : '✗ No');
     if (d.reasonType === 'auto' || d.reasonType === 'work') kv('Third-party billing', d.thirdPartyAck ? '✓ Yes' : '✗ No');
+    if (d.paymentType === 'insurance') kv('Assignment of benefits', d.aobConsent ? '✓ Yes' : '✗ No');
+    kv('Telehealth consent', d.telehealthConsent ? '✓ Yes' : '✗ Not given (optional)');
+    kv('Cancellation & payment policy', d.apptPolicyAck ? '✓ Yes' : '✗ No');
+    if (d.cardOnFile) kv('Card on file', d.cardOnFile + ' (no card details collected online)');
+    kv('Voicemail preference', d.voicemailPref);
+    if (d.designee1Name) kv('May speak with', [d.designee1Name, d.designee1Rel, d.designee1Phone].filter(Boolean).join(' — '));
+    if (d.designee2Name) kv('May speak with', [d.designee2Name, d.designee2Rel, d.designee2Phone].filter(Boolean).join(' — '));
+    spacer();
+
+    // ===== SECTION: Records authorization (45 CFR 164.508) =====
+    if (d.recordsRequest === 'yes') {
+      sectionHeader('Authorization to Release / Obtain Records');
+      kv('Authorized', d.recAuthAck ? '✓ Yes' : '✗ Not signed');
+      kv('Provider / facility', d.recProviderName);
+      kv('Address', d.recProviderAddress);
+      kv('Phone / fax', d.recProviderPhone);
+      kv('Direction', d.recDirection === 'obtain' ? 'Triumph may obtain records from them'
+        : d.recDirection === 'release' ? 'Triumph may release records to them'
+        : d.recDirection === 'both' ? 'Both' : '');
+      kv('Sensitive records included', d.recSensitive ? '✓ Yes (substance use, mental health, HIV/AIDS)' : '✗ No — excluded');
+      kv('Scope', 'Office notes, H&P, consults and progress notes; imaging and reports; labs and pathology; medication records; PT/OT records; billing and claim information.');
+      kv('Purpose', 'Continued treatment at Triumph Ortho & Spine.');
+      kv('Expires', 'Two years from the date signed, unless revoked in writing sooner.');
+      kv('Conditioning', 'Treatment, payment, enrollment and eligibility for benefits are not conditioned on this authorization.');
+    }
     spacer();
 
     // Signature block

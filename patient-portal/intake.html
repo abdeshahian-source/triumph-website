@@ -483,6 +483,68 @@
           <p class="step-header__desc">Help us understand your symptoms and background.</p>
         </div>
 
+        <div class="conditional" data-show-when="reasonType:auto,work">
+          <div class="form-section">
+            <h2 class="form-section__title">Accident &amp; claim information</h2>
+            <p class="form-section__desc">Because your visit relates to an accident or work injury, we need the claim details to bill the right carrier. Leave anything blank that you don't have &mdash; we can chase it down.</p>
+            <div class="field">
+              <label class="field__label" for="accidentDate">Date of injury</label>
+              <input type="date" id="accidentDate" name="accidentDate" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="accidentLocation">Where it happened</label>
+              <input type="text" id="accidentLocation" name="accidentLocation" autocomplete="off" />
+            </div>
+            <div class="field">
+              <span class="field__label">You were the</span>
+              <label class="choice"><input type="radio" name="accidentRole" value="Driver" /><span>Driver</span></label>
+              <label class="choice"><input type="radio" name="accidentRole" value="Passenger" /><span>Passenger</span></label>
+              <label class="choice"><input type="radio" name="accidentRole" value="Pedestrian" /><span>Pedestrian</span></label>
+              <label class="choice"><input type="radio" name="accidentRole" value="Other" /><span>Other / not applicable</span></label>
+            </div>
+            <div class="field">
+              <label class="field__label" for="claimCarrier">Insurance carrier handling the claim</label>
+              <input type="text" id="claimCarrier" name="claimCarrier" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="claimNumber">Claim number</label>
+              <input type="text" id="claimNumber" name="claimNumber" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="claimPolicyNumber">Policy number</label>
+              <input type="text" id="claimPolicyNumber" name="claimPolicyNumber" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="adjusterName">Adjuster / claims rep</label>
+              <input type="text" id="adjusterName" name="adjusterName" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="adjusterPhone">Adjuster phone</label>
+              <input type="tel" id="adjusterPhone" name="adjusterPhone" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="caseManager">Case manager (if assigned)</label>
+              <input type="text" id="caseManager" name="caseManager" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="caseManagerPhone">Case manager phone</label>
+              <input type="tel" id="caseManagerPhone" name="caseManagerPhone" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="attorneyName">Attorney (if you are represented)</label>
+              <input type="text" id="attorneyName" name="attorneyName" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="attorneyFirm">Firm</label>
+              <input type="text" id="attorneyFirm" name="attorneyFirm" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="attorneyPhone">Attorney phone</label>
+              <input type="tel" id="attorneyPhone" name="attorneyPhone" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
         <div class="form-section">
           <h2 class="form-section__title">What brings you in?</h2>
           <div class="field field--wide">
@@ -583,6 +645,26 @@
         </div>
 
         <div class="form-section">
+          <h2 class="form-section__title">Imaging already completed</h2>
+          <p class="form-section__desc">Bring any discs or reports with you &mdash; we will review them at your first visit.</p>
+          <div class="choice-group choice-group--grid">
+            <label class="choice"><input type="checkbox" name="imagingDone" value="X-ray" /><span>X-ray</span></label>
+            <label class="choice"><input type="checkbox" name="imagingDone" value="MRI" /><span>MRI</span></label>
+            <label class="choice"><input type="checkbox" name="imagingDone" value="CT scan" /><span>CT scan</span></label>
+            <label class="choice"><input type="checkbox" name="imagingDone" value="EMG / NCS" /><span>EMG / NCS</span></label>
+            <label class="choice"><input type="checkbox" name="imagingDone" value="None" /><span>None</span></label>
+          </div>
+          <div class="field">
+            <label class="field__label" for="imagingDate">Approximate date of most recent imaging</label>
+            <input type="text" id="imagingDate" name="imagingDate" placeholder="Ex: March 2026" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="imagingFacility">Where it was done</label>
+            <input type="text" id="imagingFacility" name="imagingFacility" placeholder="Facility or imaging center" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="form-section">
           <h2 class="form-section__title">Current medications</h2>
           <div class="field">
             <label class="field__label" for="medications">List all prescriptions, OTC drugs, and supplements</label>
@@ -632,6 +714,103 @@
             <label class="field__label" for="surgicalHistory">List surgeries with approximate dates</label>
             <textarea id="surgicalHistory" name="surgicalHistory" placeholder="Ex: L5-S1 fusion (2019), rotator cuff repair R (2015)"></textarea>
           </div>
+        </div>
+
+        <div class="form-section">
+          <h2 class="form-section__title">Review of systems</h2>
+          <p class="form-section__desc">Check anything you are currently experiencing. Skip anything that does not apply.</p>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Constitutional</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Constitutional &mdash; Weight loss or gain" /><span>Weight loss or gain</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Constitutional &mdash; Fatigue" /><span>Fatigue</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Constitutional &mdash; Fever or chills" /><span>Fever or chills</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Constitutional &mdash; Weakness" /><span>Weakness</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Constitutional &mdash; Trouble sleeping" /><span>Trouble sleeping</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Skin</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Skin &mdash; Rashes" /><span>Rashes</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Skin &mdash; Lumps" /><span>Lumps</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Skin &mdash; Itching" /><span>Itching</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Skin &mdash; Dryness" /><span>Dryness</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Skin &mdash; Color changes" /><span>Color changes</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Head &amp; neck</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Head & neck &mdash; Headache" /><span>Headache</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Head & neck &mdash; Neck pain" /><span>Neck pain</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Head & neck &mdash; Neck stiffness" /><span>Neck stiffness</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Head & neck &mdash; Swollen glands" /><span>Swollen glands</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Eyes &amp; ears</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Eyes & ears &mdash; Vision changes" /><span>Vision changes</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Eyes & ears &mdash; Hearing loss" /><span>Hearing loss</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Eyes & ears &mdash; Ringing in ears" /><span>Ringing in ears</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Eyes & ears &mdash; Earache" /><span>Earache</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Nose &amp; throat</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Nose & throat &mdash; Congestion" /><span>Congestion</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Nose & throat &mdash; Nosebleeds" /><span>Nosebleeds</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Nose & throat &mdash; Sore throat" /><span>Sore throat</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Nose & throat &mdash; Hoarseness" /><span>Hoarseness</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Nose & throat &mdash; Dry mouth" /><span>Dry mouth</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Cardiovascular</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Cardiovascular &mdash; Chest pain" /><span>Chest pain</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Cardiovascular &mdash; Palpitations" /><span>Palpitations</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Cardiovascular &mdash; Leg swelling" /><span>Leg swelling</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Cardiovascular &mdash; Loss of consciousness" /><span>Loss of consciousness</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Respiratory</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Respiratory &mdash; Cough" /><span>Cough</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Respiratory &mdash; Shortness of breath" /><span>Shortness of breath</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Respiratory &mdash; Wheezing" /><span>Wheezing</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Respiratory &mdash; Coughing up blood" /><span>Coughing up blood</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Gastrointestinal</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Gastrointestinal &mdash; Abdominal pain" /><span>Abdominal pain</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Gastrointestinal &mdash; Nausea or vomiting" /><span>Nausea or vomiting</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Gastrointestinal &mdash; Constipation" /><span>Constipation</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Gastrointestinal &mdash; Blood in stool" /><span>Blood in stool</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Genitourinary</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Genitourinary &mdash; Painful urination" /><span>Painful urination</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Genitourinary &mdash; Frequency" /><span>Frequency</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Genitourinary &mdash; Incontinence" /><span>Incontinence</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Endocrine</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Endocrine &mdash; Excessive thirst" /><span>Excessive thirst</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Endocrine &mdash; Sweating" /><span>Sweating</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Endocrine &mdash; Heat or cold intolerance" /><span>Heat or cold intolerance</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Neurologic</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Neurologic &mdash; Numbness" /><span>Numbness</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Neurologic &mdash; Tingling" /><span>Tingling</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Neurologic &mdash; Seizures" /><span>Seizures</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Neurologic &mdash; Tremors" /><span>Tremors</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Neurologic &mdash; Memory changes" /><span>Memory changes</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Musculoskeletal</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Musculoskeletal &mdash; Joint pain" /><span>Joint pain</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Musculoskeletal &mdash; Muscle weakness" /><span>Muscle weakness</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Musculoskeletal &mdash; Back pain" /><span>Back pain</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Musculoskeletal &mdash; Stiffness" /><span>Stiffness</span></label>
+            </div>
+            <p class="field__hint" style="margin-top:var(--sp-3);"><strong>Psychiatric</strong></p>
+            <div class="choice-group choice-group--grid">
+              <label class="choice"><input type="checkbox" name="ros" value="Psychiatric &mdash; Depression" /><span>Depression</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Psychiatric &mdash; Anxiety" /><span>Anxiety</span></label>
+              <label class="choice"><input type="checkbox" name="ros" value="Psychiatric &mdash; Mood changes" /><span>Mood changes</span></label>
+            </div>
         </div>
 
         <div class="form-section">
@@ -761,6 +940,63 @@
             </label>
           </div>
 
+          <!-- Named designees (paper form 14) -->
+          <div class="attestation">
+            <div class="attestation__title">People We May Speak With <span style="font-weight:400; opacity:.7;">(optional)</span></div>
+            <div class="attestation__body">
+              If you would like us to be able to discuss your care, appointments or account with a spouse, adult child, caregiver or anyone else, list them here. Leave blank if you would rather we speak only with you. You can add or remove people at any time.
+            </div>
+            <div class="field">
+              <label class="field__label" for="designee1Name">Name</label>
+              <input type="text" id="designee1Name" name="designee1Name" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="designee1Rel">Relationship</label>
+              <input type="text" id="designee1Rel" name="designee1Rel" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="designee1Phone">Phone</label>
+              <input type="tel" id="designee1Phone" name="designee1Phone" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="designee2Name">Second person &mdash; name</label>
+              <input type="text" id="designee2Name" name="designee2Name" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="designee2Rel">Relationship</label>
+              <input type="text" id="designee2Rel" name="designee2Rel" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="designee2Phone">Phone</label>
+              <input type="tel" id="designee2Phone" name="designee2Phone" autocomplete="off" />
+            </div>
+            <div class="field">
+              <span class="field__label">Voicemail</span>
+              <label class="choice"><input type="radio" name="voicemailPref" value="Detailed message OK" /><span>You may leave a detailed message</span></label>
+              <label class="choice"><input type="radio" name="voicemailPref" value="General message only" /><span>Leave only a general message (name and callback number)</span></label>
+              <label class="choice"><input type="radio" name="voicemailPref" value="No voicemail" /><span>Please do not leave a voicemail</span></label>
+            </div>
+          </div>
+
+          <!-- Missed appointments and card on file (paper form 11) -->
+          <div class="attestation">
+            <div class="attestation__title">Appointments &amp; Payment</div>
+            <div class="attestation__body">
+              Please give us at least <strong>24 hours&rsquo; notice</strong> to cancel or reschedule. A fee may be charged for missed appointments and late cancellations, and that fee cannot be billed to your insurance. Copays, coinsurance and deductibles are due at the time of service.
+            </div>
+            <label class="choice">
+              <input type="checkbox" name="apptPolicyAck" data-required="1" />
+              <span>I understand the cancellation and payment policy.</span>
+            </label>
+            <div class="attestation__body" style="margin-top:var(--sp-4);">
+              <strong>Card on file.</strong> Some patients prefer us to keep a card on file for balances left after insurance processes. <strong>Do not enter card details here.</strong> If you would like to set one up, we will take it in person or over the phone through our secure payment system.
+            </div>
+            <div class="field">
+              <label class="choice"><input type="radio" name="cardOnFile" value="Yes - collect securely" /><span>Yes, I&rsquo;d like to set up a card on file &mdash; contact me to arrange it</span></label>
+              <label class="choice"><input type="radio" name="cardOnFile" value="No" /><span>No thank you</span></label>
+            </div>
+          </div>
+
           <!-- Good Faith Estimate — self-pay only -->
           <div class="conditional" data-show-when="paymentType:selfpay">
             <div class="attestation" style="border-color: var(--border-gold);">
@@ -790,6 +1026,109 @@
               <label class="choice">
                 <input type="checkbox" name="thirdPartyAck" data-required-when="reasonType:auto,work" />
                 <span>I authorize third-party billing and records release.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Assignment of Benefits — insured patients only (paper form 12) -->
+          <div class="conditional" data-show-when="paymentType:insurance">
+            <div class="attestation" style="border-color: var(--border-gold);">
+              <div class="attestation__title">Assignment of Benefits</div>
+              <div class="attestation__body">
+                I assign and transfer to Triumph Ortho &amp; Spine LLC and its physicians (&ldquo;Triumph&rdquo;) my rights to payment under my health plan, auto (personal injury protection) coverage, workers&rsquo; compensation coverage, and any other coverage, for services Triumph provides to me. This includes in-network and out-of-network benefits. I direct my plan or carrier to pay Triumph directly. If any payment for Triumph&rsquo;s services is sent to me, I will endorse it or send it to Triumph within 10 days.
+                <br /><br />
+                I also appoint Triumph, and anyone it designates, as my authorized representative to request information about my coverage and claims, to file claims, appeals and grievances, to request external review, and to pursue payment for Triumph&rsquo;s services, including payment disputes, on my behalf. This appointment applies to claims for services Triumph provides to me and stays in effect until those claims are finally resolved.
+                <br /><br />
+                A copy of this authorization is as valid as the original. It remains in effect until I revoke it in writing; revocation does not affect services already provided.
+              </div>
+              <label class="choice">
+                <input type="checkbox" name="aobConsent" data-required-when="paymentType:insurance" />
+                <span>I assign my benefits to Triumph and appoint Triumph as my authorized representative.</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Telehealth consent — standing, optional (paper form 15) -->
+          <div class="attestation">
+            <div class="attestation__title">Telehealth Consent <span style="font-weight:400; opacity:.7;">(optional)</span></div>
+            <div class="attestation__body">
+              Telehealth uses secure electronic communication to deliver care when my provider and I are in different locations. If any of my visits with Triumph are conducted by telehealth, I understand that:
+              <ul>
+                <li>The same privacy and confidentiality protections that apply to in-person care apply to telehealth.</li>
+                <li>My provider may decide telehealth is not appropriate for my condition and may recommend an in-person visit.</li>
+                <li>Technical problems may interrupt a visit; Triumph will contact me to continue or reschedule.</li>
+                <li>Copays, coinsurance or fees may apply to telehealth under my plan.</li>
+                <li>In an emergency I should call 911 or go to the nearest emergency department rather than use telehealth.</li>
+                <li>I may withhold or withdraw this consent at any time without affecting my right to future care.</li>
+              </ul>
+              Leaving this unchecked does not affect your care. You will be asked again before any telehealth visit.
+            </div>
+            <label class="choice">
+              <input type="checkbox" name="telehealthConsent" />
+              <span>I consent to receive care by telehealth.</span>
+            </label>
+          </div>
+
+          <!-- Medical records authorization — 45 CFR 164.508, optional (paper form 13) -->
+          <div class="attestation">
+            <div class="attestation__title">Records From Another Provider <span style="font-weight:400; opacity:.7;">(optional)</span></div>
+            <div class="attestation__body">
+              If another doctor, hospital or imaging center has records that would help with your care, we can request them for you. <strong>This is entirely optional. Your treatment, payment and benefits do not depend on it</strong>, and you can skip this and tell us later instead.
+            </div>
+            <div class="big-choice-group" role="radiogroup" aria-label="Request records from another provider">
+              <label class="big-choice">
+                <input type="radio" name="recordsRequest" value="no" />
+                <svg class="big-choice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+                <span class="big-choice__label">Not now</span>
+                <span class="big-choice__desc">Skip this &mdash; we can handle it at your visit</span>
+              </label>
+              <label class="big-choice">
+                <input type="radio" name="recordsRequest" value="yes" />
+                <svg class="big-choice__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
+                <span class="big-choice__label">Yes, request my records</span>
+                <span class="big-choice__desc">Tell us who has them</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="conditional" data-show-when="recordsRequest:yes">
+            <div class="attestation" style="border-color: var(--border-gold);">
+              <div class="attestation__title">Authorization to Release or Obtain Records</div>
+
+              <div class="field">
+                <label class="field__label" for="recProviderName">Provider, hospital or facility</label>
+                <input type="text" id="recProviderName" name="recProviderName" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="recProviderAddress">Address or city (if you know it)</label>
+                <input type="text" id="recProviderAddress" name="recProviderAddress" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="recProviderPhone">Phone or fax (if you know it)</label>
+                <input type="tel" id="recProviderPhone" name="recProviderPhone" autocomplete="off" />
+              </div>
+
+              <div class="field">
+                <span class="field__label">Direction</span>
+                <label class="choice"><input type="radio" name="recDirection" value="obtain" /><span>Triumph may <strong>obtain</strong> my records from them</span></label>
+                <label class="choice"><input type="radio" name="recDirection" value="release" /><span>Triumph may <strong>release</strong> my records to them</span></label>
+                <label class="choice"><input type="radio" name="recDirection" value="both" /><span>Both</span></label>
+              </div>
+
+              <div class="attestation__body">
+                <strong>What this covers.</strong> Office notes, history and physical, consultation and progress notes; imaging and reports (X-ray, MRI, CT, EMG/NCS); laboratory and pathology results; medication and prescription records; physical or occupational therapy records; and billing and claim information, for the purpose of my continued treatment at Triumph.
+                <br /><br />
+                <strong>Your rights.</strong> I may revoke this authorization in writing at any time, except where action has already been taken in reliance on it. Information disclosed under this authorization may be re-disclosed by the recipient and may no longer be protected by federal privacy law. Triumph may not condition my treatment, payment, enrollment or eligibility for benefits on whether I sign this. Unless I revoke it sooner, this authorization expires <strong>two years</strong> from the date signed.
+              </div>
+
+              <label class="choice">
+                <input type="checkbox" name="recSensitive" />
+                <span>I also authorize release of records relating to substance use treatment, mental health, or HIV/AIDS. <em>(Optional &mdash; leave unchecked to exclude these.)</em></span>
+              </label>
+
+              <label class="choice">
+                <input type="checkbox" name="recAuthAck" />
+                <span>I authorize this release, and I have read the rights described above.</span>
               </label>
             </div>
           </div>
