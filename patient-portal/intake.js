@@ -1338,8 +1338,23 @@
     // Filename
     const safe = (s) => (s || 'patient').replace(/[^\w\-]/g, '_');
     const fname = `Triumph_Intake_${safe(d.lastName)}_${safe(d.firstName)}_${new Date().toISOString().slice(0, 10)}.pdf`;
-    // Send to Triumph FIRST. Saving can throw or (in some in-app browsers)
-    // navigate away from the page, which used to cancel the send silently.
+    // Save the patient's copy ONLY after the upload has settled.
+    //
+    // doc.save() on iOS Safari navigates the tab to the PDF blob. That
+    // navigation aborts any in-flight fetch. Starting autoSend() first is not
+    // enough — fetch is asynchronous and a multi-megabyte base64 upload takes
+    // seconds, so the save fired milliseconds later killed it every time. The
+    // result: the PDF opened, the patient believed they were done, and nothing
+    // ever reached info@. Desktop browsers download without navigating, which
+    // is why emailed links worked and texted links did not.
+    const savePatientCopy = () => {
+      try {
+        doc.save(fname);
+      } catch (e) {
+        console.warn('Patient copy download failed:', e);
+      }
+    };
+
     if (APPS_SCRIPT_URL) {
       const pdfBase64 = doc.output('datauristring').split(',')[1];
       autoSend({
@@ -1350,13 +1365,9 @@
         patientEmail: d.email || '',
         filename: fname,
         pdfBase64: pdfBase64,
-      });
-    }
-
-    try {
-      doc.save(fname);
-    } catch (e) {
-      console.warn('Patient copy download failed:', e);
+      }).then(savePatientCopy);
+    } else {
+      savePatientCopy();
     }
 
     // Email fallback is shown only when the secure auto-send is unavailable or fails
@@ -1373,7 +1384,7 @@
   // ============================================================
   function autoSend(payload) {
     const statusEl = $('#autoSendStatus');
-    if (!statusEl) return;
+    if (!statusEl) return Promise.resolve();
     statusEl.style.display = 'block';
     statusEl.className = 'autosend autosend--sending';
     statusEl.innerHTML =
@@ -1386,7 +1397,7 @@
     const timer = ctrl ? setTimeout(() => ctrl.abort(), 90000) : null;
 
     // Use text/plain to avoid CORS preflight; Apps Script parses JSON server-side
-    fetch(APPS_SCRIPT_URL, {
+    return fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       mode: 'cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
