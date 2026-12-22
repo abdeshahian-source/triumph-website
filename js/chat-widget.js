@@ -107,7 +107,8 @@
 
 @media (max-width:520px){
   .tos-panel{right:0;bottom:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;border:0}
-  .tos-launcher{right:14px;bottom:14px;padding:13px 18px 13px 15px}
+  .tos-launcher{right:14px;bottom:14px;padding:14px;border-radius:50%}
+  .tos-launcher span:not(.tos-dot){display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .tos-panel,.tos-launcher,.tos-msg{transition:none;animation:none}
