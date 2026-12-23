@@ -14,7 +14,7 @@
     // Close on link click (mobile)
     nav.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
-        if (window.innerWidth <= 1320) {
+        if (window.innerWidth <= 1360) {
           nav.classList.remove('is-open');
           toggle.setAttribute('aria-expanded', 'false');
           document.body.style.overflow = '';
@@ -35,7 +35,7 @@
   // Mobile: tapping a menu section opens it instead of leaving the page
   document.querySelectorAll('.main-nav .has-dropdown > .main-nav__link').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      if (window.innerWidth > 1320) return;
+      if (window.innerWidth > 1360) return;
       var li = a.parentElement;
       if (!li.classList.contains('is-expanded')) {
         e.preventDefault(); e.stopImmediatePropagation();

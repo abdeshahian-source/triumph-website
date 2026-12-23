@@ -601,7 +601,7 @@
 }
 .main-nav__list { gap: 18px; }
 .main-nav .btn { white-space: nowrap; }
-@media (max-width: 1320px) {
+@media (max-width: 1360px) {
   .nav-toggle { display: block; }
   .main-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -622,7 +622,7 @@
   .main-nav__sublink, .main-nav__mega .main-nav__sublink { padding: 5px 14px; font-size: 14px; }
 }
 /* mobile: sections open on tap */
-@media (max-width: 1320px) {
+@media (max-width: 1360px) {
   .main-nav .has-dropdown > .main-nav__dropdown { display: none; }
   .main-nav .has-dropdown.is-expanded > .main-nav__dropdown { display: block; }
   .main-nav .has-dropdown > .main-nav__link::after {
@@ -631,7 +631,12 @@
   }
   .main-nav .has-dropdown.is-expanded > .main-nav__link::after { content: "\2212"; }
 }
-  </style>
+  
+@media (min-width: 1361px) and (max-width: 1500px) {
+  .main-nav__list { gap: 12px; }
+  .main-nav__link { font-size: 13px; letter-spacing: 0.2px; }
+}
+</style>
   <link rel="canonical" href="https://triumphorthospine.com/" />
 </head>
 <body>
@@ -812,7 +817,7 @@
             </ul>
           </li>
           <li class="main-nav__item has-dropdown">
-            <a class="main-nav__link" href="/patients/index.html" aria-haspopup="true">Patient Resources</a>
+            <a class="main-nav__link" href="/patients/index.html" aria-haspopup="true">Patients</a>
             <ul class="main-nav__dropdown">
                 <li><a class="main-nav__sublink" href="/patient-portal/index.html">New Patient Packet</a></li>
                 <li><a class="main-nav__sublink" href="/patients/what-to-expect.html">What to Expect</a></li>
@@ -821,8 +826,17 @@
                 <li><a class="main-nav__sublink" href="/contact/schedule.html">Book a Consult</a></li>
             </ul>
           </li>
+          <li class="main-nav__item has-dropdown">
+            <a class="main-nav__link" href="/learn/" aria-haspopup="true">Patient Education</a>
+            <ul class="main-nav__dropdown">
+                <li><a class="main-nav__sublink" href="/learn/">All Articles</a></li>
+                <li><a class="main-nav__sublink" href="/learn/sciatica-relief-without-surgery">Sciatica Relief Without Surgery</a></li>
+                <li><a class="main-nav__sublink" href="/learn/epidural-steroid-injection-what-to-expect">Epidural Injections: What to Expect</a></li>
+                <li><a class="main-nav__sublink" href="/learn/knee-injections-prp-vs-cortisone-vs-gel">Knee Injections: PRP vs Cortisone vs Gel</a></li>
+                <li><a class="main-nav__sublink" href="/learn/neck-and-back-pain-after-car-accident">Pain After a Car Accident</a></li>
+            </ul>
+          </li>
           <li class="main-nav__item"><a class="main-nav__link" href="/contact/index.html">Contact Us</a></li>
-          <li class="main-nav__item"><a class="main-nav__link main-nav__link--staff" href="/staff/">Staff Login</a></li>
           <li class="main-nav__item"><a class="btn btn-gold" href="/contact/schedule.html">Book Consult</a></li>
         </ul>
       </nav>
@@ -1048,6 +1062,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261214"></script>
+  <script src="js/main.js?v=20261223"></script>
 </body>
 </html>

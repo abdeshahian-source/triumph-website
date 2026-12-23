@@ -1100,7 +1100,7 @@ section { position: relative; }
 }
 .main-nav__list { gap: 18px; }
 .main-nav .btn { white-space: nowrap; }
-@media (max-width: 1320px) {
+@media (max-width: 1360px) {
   .nav-toggle { display: block; }
   .main-nav {
     display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -1124,7 +1124,7 @@ section { position: relative; }
 .main-nav__list { gap: 16px; }
 .main-nav__link { letter-spacing: .4px; }
 /* mobile: sections open on tap */
-@media (max-width: 1320px) {
+@media (max-width: 1360px) {
   .main-nav .has-dropdown > .main-nav__dropdown { display: none; }
   .main-nav .has-dropdown.is-expanded > .main-nav__dropdown { display: block; }
   .main-nav .has-dropdown > .main-nav__link::after {
@@ -1195,4 +1195,9 @@ ul.sidebar-list li { color: var(--text-secondary, #4a5568); }
   .two-col { grid-template-columns: 1fr; gap: 32px; }
   .sidebar { position: static; }
   .procedures-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 1361px) and (max-width: 1500px) {
+  .main-nav__list { gap: 12px; }
+  .main-nav__link { font-size: 13px; letter-spacing: 0.2px; }
 }
