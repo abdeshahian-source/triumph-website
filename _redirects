@@ -1,6 +1,12 @@
 # Legacy URL redirects (processed before netlify.toml rules, so the /* 404 catch-all can't shadow them)
 /legal/hipaa-notice/   /legal/hipaa     301!
 /legal/hipaa-notice    /legal/hipaa     301!
+# Google review short links (used by the office QR codes). 302 so the target can change.
+/review/marlton   https://search.google.com/local/writereview?placeid=ChIJ--WrrpkzwYkReilWpaKLvP0   302!
+/review/trevose   https://search.google.com/local/writereview?placeid=ChIJN_dkr0VTwYkRpTFewZp0LUg   302!
+/review/narberth   https://search.google.com/local/writereview?placeid=ChIJXURsSUrBxokRnpG10hrqjeM   302!
+/review/wilkes-barre   https://search.google.com/local/writereview?placeid=ChIJZRKvX5UbxYkRe0wpXf-vfu4   302!
+/review/miami   https://search.google.com/local/writereview?placeid=ChIJ8_5Eqqit2YgRoiQGEkPCaFY   302!
 # Google Business Profile website links (city-state slugs) -> office pages
 /locations/miami-fl   /locations/miami   301!
 /locations/narberth-pa   /locations/narberth   301!
