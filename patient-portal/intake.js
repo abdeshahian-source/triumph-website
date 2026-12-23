@@ -859,6 +859,7 @@
       ['Alternate phone', d.phoneAlt || '—'],
       ['Email', d.email || '—'],
       ['Preferred contact', d.preferredContact || '—'],
+      ['How they heard about us', [d.referralSource, d.referralDetail].filter(Boolean).join(' · ') || '—'],
       ['Emergency contact', [d.ecName, d.ecRelation, d.ecPhone].filter(Boolean).join(' · ') || '—'],
       ['Photo ID', state.uploads.photoId ? state.uploads.photoId.name : '(none uploaded)'],
     ]));
@@ -1128,6 +1129,7 @@
     if (d.phoneAlt) kv('Alternate phone', d.phoneAlt);
     kv('Email', d.email);
     kv('Preferred contact', d.preferredContact);
+    kv('How they heard about us', [d.referralSource, d.referralDetail].filter(Boolean).join(' · '));
     divider();
     kv('Emergency contact', [d.ecName, d.ecRelation, d.ecPhone].filter(Boolean).join(' · '));
     spacer();
