@@ -1,6 +1,14 @@
 # Legacy URL redirects (processed before netlify.toml rules, so the /* 404 catch-all can't shadow them)
 /legal/hipaa-notice/   /legal/hipaa     301!
 /legal/hipaa-notice    /legal/hipaa     301!
+# Google Business Profile website links (city-state slugs) -> office pages
+/locations/miami-fl   /locations/miami   301!
+/locations/narberth-pa   /locations/narberth   301!
+/locations/trevose-pa   /locations/trevose   301!
+/locations/wilkes-barre-pa   /locations/wilkes-barre   301!
+/locations/marlton-nj   /locations/marlton   301!
+/locations/paoli-pa   /locations/paoli   301!
+/locations/brookhaven-pa   /locations/brookhaven   301!
 /locations/*           https://triumphorthospine.com/locations/   301
 /conditions            /services/       301!
 /conditions/*          /services/       301!
