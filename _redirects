@@ -7,6 +7,9 @@
 /review/narberth   https://search.google.com/local/writereview?placeid=ChIJXURsSUrBxokRnpG10hrqjeM   302!
 /review/wilkes-barre   https://search.google.com/local/writereview?placeid=ChIJZRKvX5UbxYkRe0wpXf-vfu4   302!
 /review/miami   https://search.google.com/local/writereview?placeid=ChIJ8_5Eqqit2YgRoiQGEkPCaFY   302!
+# TEMP until the Paoli/Brookhaven Google listings are verified; then point to writereview?placeid=...
+/review/paoli   /locations/paoli   302!
+/review/brookhaven   /locations/brookhaven   302!
 # Google Business Profile website links (city-state slugs) -> office pages
 /locations/miami-fl   /locations/miami   301!
 /locations/narberth-pa   /locations/narberth   301!
