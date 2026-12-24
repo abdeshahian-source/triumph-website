@@ -9,15 +9,15 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
   gtag('js', new Date());
-  gtag('config', ID);
+  gtag('config', ID, { allow_ad_personalization_signals: false });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var h = a.getAttribute('href') || '';
     if (h.indexOf('tel:') === 0) {
-      gtag('event', 'conversion', { send_to: CALL, value: 1.0, currency: 'USD' });
+      gtag('event', 'conversion', { send_to: CALL, value: 40.0, currency: 'USD' });
     } else if (/patient-portal\/(index\.html)?$|new-patient-forms/.test(h)) {
-      gtag('event', 'conversion', { send_to: FORMS, value: 1.0, currency: 'USD' });
+      gtag('event', 'conversion', { send_to: FORMS, value: 10.0, currency: 'USD' });
     }
   }, true);
 })();

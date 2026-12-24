@@ -1410,6 +1410,8 @@
       .then(r => r.json().catch(() => ({ ok: false, error: 'Bad response' })))
       .then(data => {
         if (data && data.ok) {
+          // Ad conversion: load a blank same-site page in a hidden frame. It carries no patient details.
+          try { const f = document.createElement('iframe'); f.src = '/forms-received.html'; f.style.display = 'none'; f.setAttribute('aria-hidden','true'); document.body.appendChild(f); } catch (e) {}
           statusEl.className = 'autosend autosend--ok';
           statusEl.innerHTML =
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><polyline points="20 6 9 17 4 12"/></svg>' +
