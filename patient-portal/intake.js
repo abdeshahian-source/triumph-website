@@ -1365,6 +1365,7 @@
         patientDob:  d.dob || '',
         patientPhone: d.phone || '',
         patientEmail: d.email || '',
+        referralSource: [d.referralSource, d.referralDetail].filter(Boolean).join(' - '),
         filename: fname,
         pdfBase64: pdfBase64,
       }).then(savePatientCopy);
