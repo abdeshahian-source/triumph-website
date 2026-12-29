@@ -1206,3 +1206,8 @@ ul.sidebar-list li { color: var(--text-secondary, #4a5568); }
 .site-header .brand-text__sub { border-top: 2px solid var(--gold, #b58540); padding-top: 7px; margin-top: 7px; }
 .site-footer .brand-text__sub { display: table; border-top: 2px solid var(--gold, #b58540); padding-top: 6px; margin-top: 4px; }
 @media (max-width: 600px) { .site-header .brand-text__sub { padding-top: 5px; margin-top: 5px; } }
+
+/* Compact staff link at the end of the header nav */
+.main-nav__link--staff { font-size: 12px !important; padding-left: 4px !important; padding-right: 0 !important; opacity: .65; }
+.main-nav__link--staff:hover { opacity: 1; }
+@media (min-width:1361px) and (max-width:1519px){ .main-nav__item--staff{ display:none; } }
