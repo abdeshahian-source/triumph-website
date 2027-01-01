@@ -860,6 +860,7 @@
       ['Email', d.email || '—'],
       ['Preferred contact', d.preferredContact || '—'],
       ['How they heard about us', [d.referralSource, d.referralDetail].filter(Boolean).join(' · ') || '—'],
+      ['Physician requested', d.preferredPhysician || '—'],
       ['Emergency contact', [d.ecName, d.ecRelation, d.ecPhone].filter(Boolean).join(' · ') || '—'],
       ['Photo ID', state.uploads.photoId ? state.uploads.photoId.name : '(none uploaded)'],
     ]));
@@ -1130,6 +1131,7 @@
     kv('Email', d.email);
     kv('Preferred contact', d.preferredContact);
     kv('How they heard about us', [d.referralSource, d.referralDetail].filter(Boolean).join(' · '));
+    kv('Physician requested', d.preferredPhysician);
     divider();
     kv('Emergency contact', [d.ecName, d.ecRelation, d.ecPhone].filter(Boolean).join(' · '));
     spacer();
@@ -1366,6 +1368,7 @@
         patientPhone: d.phone || '',
         patientEmail: d.email || '',
         referralSource: [d.referralSource, d.referralDetail].filter(Boolean).join(' - '),
+        preferredPhysician: d.preferredPhysician || '',
         filename: fname,
         pdfBase64: pdfBase64,
       }).then(savePatientCopy);
